@@ -1,15 +1,18 @@
-# Contribution [#]: [Issue Title]
+# Contribution [#]: Support Google's PubSub for CloudEvent Store
+ #239
 
-**Contribution Number:** [1 / 2 / 3]  
-**Student:** [Your Name]  
-**Issue:** [GitHub issue link]  
-**Status:** [Phase I / Phase II / Phase III / Phase IV] [In Progress / Complete]
+**Contribution Number:** 1
+**Student:** Christian Lencsak  
+**Issue:** [https://github.com/lakekeeper/lakekeeper/issues/239
+**Status:** [Phase I Completed /  Phase II in progress / Phase III / Phase IV] [In Progress / Complete]
 
 ---
 
 ## Why I Chose This Issue
 
-[1-2 paragraphs explaining why this issue interests you, how it matches your skills/learning goals, what you hope to learn]
+I chose issue #239 "Support Google's PubSub for CloudEvent Store" because it represents a well-scoped feature addition with a clear and actionable goal,  adding Google Cloud Pub/Sub as a supported CloudEvents backend alongside the existing NATS and Kafka implementations. The issue is labeled "good first issue" by a maintainer, which signaled to me that the scope is appropriate for a new contributor and that the project team is open to outside help here.
+This issue matches my learning goals because it involves integrating with a real cloud messaging system (GCP Pub/Sub) and navigating a production Rust codebase. The existing NATS and Kafka backends serve as concrete reference implementations, which means I won't be building from scratch, I can study the pattern the project already uses and follow it. I want to deepen my understanding of event-driven architecture and how open-source Rust projects structure pluggable backends, and this issue gives me a direct path to do both.
+
 
 ---
 
@@ -17,19 +20,21 @@
 
 ### Problem Description
 
-[In your own words, what's broken or missing?]
+Lakekeeper currently supports NATS and Kafka as backends for emitting CloudEvents when catalog changes occur like a table created, dropped, updated, that sort of stuff. There is no support for Google Cloud Pub/Sub, which means teams running Lakekeeper in GCP environments cannot receive change events through their native messaging infrastructure.
 
 ### Expected Behavior
 
-[What should happen?]
+Users running Lakekeeper on GCP should be able to configure Google Cloud Pub/Sub as a CloudEvent backend, and Lakekeeper should publish catalog change events to a specified Pub/Sub topic.
 
 ### Current Behavior
 
-[What actually happens?]
+Only NATS and Kafka are supported as event store backends. GCP users have no native way to receive Lakekeeper change events.
 
 ### Affected Components
 
-[Which parts of the codebase are involved?]
+-The CloudEventBackend trait and the crates that implement it (the NATS and Kafka event backend crates are the reference implementations)
+-Cargo workspace configuration (Cargo.toml) to add a new crate
+-Likely a new lakekeeper-events-pubsub crate modeled after the existing event backend crates
 
 ---
 
